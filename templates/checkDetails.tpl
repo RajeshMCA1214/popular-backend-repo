@@ -1,0 +1,320 @@
+	<!-- chosen -->
+	<link rel="stylesheet" href="css/plugins/chosen/chosen.css">
+
+	<!-- Datepicker -->
+	<link rel="stylesheet" href="css/plugins/datepicker/datepicker.css">
+	<!-- icheck -->
+	<link rel="stylesheet" href="css/plugins/icheck/all.css">
+	<!-- Theme CSS -->
+	<link rel="stylesheet" href="css/style.css">
+	<!-- Color CSS -->
+	<link rel="stylesheet" href="css/themes.css">
+
+	<!-- jQuery -->
+	<script src="js/jquery.min.js"></script>
+	<!-- jQuery UI -->
+	<script src="js/plugins/jquery-ui/jquery-ui.js"></script>
+	<script src="js/plugins/bootbox/jquery.bootbox.js"></script>
+	<!-- Datepicker -->
+	<script src="js/plugins/datepicker/bootstrap-datepicker.js"></script>
+
+	<!-- Chosen -->
+	<script src="js/plugins/chosen/chosen.jquery.min.js"></script>
+
+	<!-- icheck -->
+	<script src="js/plugins/icheck/jquery.icheck.min.js"></script>
+{literal}
+
+<script type="text/javascript">
+
+$(document).ready(function() {
+
+	var vehicle_type=	document.getElementById('vehicle_type').value;
+	//alert(vehicle_type);
+		if(vehicle_type=="Own Vehicle")
+		{
+			$('#vehicleCombo').show();
+		$('#vehicleText').hide();
+			$("#vehicle_num").prop('readonly',true);
+	
+		}
+		else
+		{
+			$('#vehicleCombo').hide();
+		$('#vehicleText').show();
+		}
+
+		});
+function numericFilter(data) 
+{
+   data.value = data.value.replace(/[^.0-9]/ig,"");
+}	
+function textFilter(data)
+{
+   data.value = data.value.replace(/[^ .a-z]/ig,"");
+}	
+
+
+
+</script>
+{/literal}
+{include file='mastersleft.tpl'}
+<div id="main">
+<div class="container-fluid">
+<div class="page-header">
+	<div class="pull-left">
+		<h2>Check List Details {$smarty.get.GRN} </h2>
+		&nbsp;&nbsp;<span>{$PageList2.0.gate_entry_datetime|date_format:' %e %B %Y %H:%M:%S'}</span>
+	</div>
+	<div class="pull-right">
+		
+		<ul class="stats">
+			<!--li class='satgreen'>
+				<i class="fa fa-reply"></i>
+
+				<div class="details">
+					<span class="big">{$grnCount.0.GRN_CNT} Nos</span>
+					<span>GRN</span>
+				</div>
+			</li-->
+			<li class='lightred'>
+				<i class="fa fa-calendar"></i>
+
+				
+				<div class="details">
+					<span class="big">{$smarty.now|date_format:'%B %e, %Y'}</span>
+					<span>{$smarty.now|date_format:'%H:%M'}</span>
+				</div>
+			</li>
+		</ul>
+	</div>
+</div>
+<div class="breadcrumbs">
+	<ul>
+	
+		<li>
+			<a href="dashboard.php">Dashboard</a>
+			<i class="fa fa-angle-right"></i>
+		</li>
+		<li>
+			<a href="#">Check List Details</a>
+		</li>
+	</ul>
+	<div class="close-bread">
+		<a href="#">
+			<i class="fa fa-times"></i>
+		</a>
+	</div>
+</div>
+<br />
+{if $SuccessMessage neq ""}
+ 
+ 										<div class="alert alert-success alert-dismissable">
+											<button type="button" class="close" data-dismiss="alert">&times;</button>
+											<strong>Success !&nbsp; &nbsp;&nbsp;</strong>{$SuccessMessage}
+										</div>
+            {/if}
+            {if $ErrorMessage neq ""}
+										<div class="alert alert-danger alert-dismissable">
+											<button type="button" class="close" data-dismiss="alert">&times;</button>
+											<strong>Error !&nbsp; &nbsp;&nbsp;</strong>{$ErrorMessage}
+										</div>
+            {/if}
+<div class="pull-right">
+
+<div class="btn-group" >
+		<a href="checkList.php" class="btn btn-success dropdown-toggle btn--icon">
+		<i class="glyphicon-list"></i> &nbsp;&nbsp;List Check</a>
+</div>
+<!--<div class="btn-group" >
+		<a href="gateEntryList.php" class="btn btn-lightgrey dropdown-toggle btn--icon">
+		<i class="glyphicon-list"></i> &nbsp;&nbsp;List Gate Entry</a>
+</div>-->
+
+</div>
+
+         <div class="row">
+					<div class="col-sm-12">
+						<div class="box box-color box-bordered">
+							<div class="box-title">
+								<h3>
+									<i class="glyphicon-pen"></i>Check List Details{if $smarty.session.USER_GROUP eq 'Warehouse Admin'}&nbsp;-&nbsp;{$smarty.session.WarehouseName} {elseif $smarty.session.USER_GROUP eq 'Company Admin'}&nbsp;-&nbsp;{$smarty.session.CompanyCode}{elseif $smarty.session.USER_GROUP eq 'Company User'}&nbsp;-&nbsp;{$smarty.session.CompanyCode}	{/if}</h3>
+							</div>
+							<div class="box-content"> 
+								<form action="#" method="POST" class='form-vertical' name="gateEntry" id="gateEntry">
+								<input type="hidden" name="hdAction" id="hdAction" placeholder="" class="form-control">
+								<input type="hidden" name="hdn_add_dtls" id="hdn_add_dtls" placeholder="" class="form-control">
+								<input type="hidden" name="checkVal" id="checkVal" placeholder="" class="form-control">
+								<input type="hidden" name="grn_no" id="grn_no" value="{$smarty.get.GRN}" class="form-control">
+								
+								<input type="hidden" name="grn_datetime" id="grn_datetime" value="{$smarty.now|date_format:'%Y-%m-%e %H:%M:%S'}" class="form-control">
+								<input type="hidden" name="warehouseId" id="warehouseId" value="{$smarty.session.WarehouseId}" class="form-control">
+								<input type="hidden" name="companyId" id="companyId" value="{$smarty.session.CompanyId}" class="form-control">
+								
+								
+								<div class="row">
+
+								{if $PageList2.0.isTransferIn neq '0'}
+									<div class="col-sm-3">
+									<div class="form-group"  >
+											<label for="transferFor_company_name" class="control-label">Company Code:</label>
+											<input type="text" name="compcode" id="compcode" value="{if $PickListdetails.0.compcode neq ''}{$PickListdetails.0.compcode}{/if}" placeholder="Company Code" class="form-control" readonly="">
+										</div>
+									</div>
+									<div class="col-sm-3">
+									<div class="form-group " >
+											<label for="transferFor_warehouse_id" class="control-label">Bill Type:</label>
+											<input type="text" name="billtype" id="billtype" value="{if $PickListdetails.0.billtype neq ''}{$PickListdetails.0.billtype}{/if}" placeholder="Bill Type" class="form-control" readonly="">
+											</div>
+									</div>
+									<div class="col-sm-3">
+											<div class="form-group">
+												<label for="supplier_name" class="control-label">Bill No:</label>
+												<input type="text" name="billno" id="billno" value="{if $PickListdetails.0.billno neq ''}{$PickListdetails.0.billno}{/if}" placeholder="Bill No" class="form-control" readonly="">
+											</div>
+											</div>
+									<div class="col-sm-3">
+											<div class="form-group">
+												<label for="transferInStatus" class="control-label">Bill Date:</label>
+												<input type="text" name="billdate" id="billdate"  value="{if $PickListdetails.0.billdate neq ''}{$PickListdetails.0.billdate}{/if}" placeholder="Bill Date" class="form-control" readonly="">
+											</div>
+										</div>
+										
+									{/if}
+
+								</div>
+								
+								<div class="row">
+					                      <div class="col-sm-3">
+											<div class="form-group">
+												<label for="transferInStatus" class="control-label"> Customer Code:</label>
+												<input type="text" name="custcode" id="custcode" value="{if $PickListdetails.0.custcode neq ''}{$PickListdetails.0.custcode}{/if}" placeholder="Customer Code" class="form-control" readonly="">
+											</div>
+										</div>
+										<div class="col-sm-3">
+											<div class="form-group">
+												<label for="supplier_name" class="control-label">Customer Name:</label>
+												<input type="text" name="custname" id="custname" value="{if $PickListdetails.0.custname neq ''}{$PickListdetails.0.custname}{/if}" placeholder="Customer Name" class="form-control" readonly="">
+											</div>
+											</div>
+										<div class="col-sm-3">
+											<div class="form-group">
+												<label for="purchase_order_no" class="control-label">Priority:</label>
+												<input type="text" name="priority" id="priority" value="{if $PickListdetails.0.priority neq ''}{$PickListdetails.0.priority}{/if}" placeholder="Priority" class="form-control" readonly="">
+											</div>
+										</div>
+										
+										<div class="col-sm-3">
+											<div class="form-group">
+												<label for="purchase_order_no" class="control-label">Telecaller:</label>
+												<input type="text" name="telecaller" id="telecaller" value="{if $PickListdetails.0.telecaller neq ''}{$PickListdetails.0.telecaller}{/if}" placeholder="Telecaller" class="form-control" readonly="">
+											</div>
+										</div>
+										
+										
+									</div>
+									
+									<div class="row">
+									<div class="col-sm-3">
+											<div class="form-group">
+												<label for="invoice_date" class="control-label">Pick Status:</label>
+												<input type="text" name="pick_status" id="pick_status" placeholder="Pick Status" value="{if $PickListdetails.0.pick_status neq ''}{$PickListdetails.0.pick_status}{/if}" class="form-control datepick" readonly="">
+											</div>
+										</div>
+									<div class="col-sm-3">
+											<div class="form-group">
+												<label for="vehicle_type" class="control-label">R timestamp:</label>
+												<input type="text" name="r_timestamp" id="r_timestamp" value="{if $PickListdetails.0.r_timestamp neq ''}{$PickListdetails.0.r_timestamp}{/if}" placeholder="R timestamp" class="form-control" readonly="">
+											</div>
+										</div>
+											<div class="col-sm-4">
+											<div class="form-group">
+												<label for="remarks" class="control-label">Remarks:</label>
+												<textarea type="text" name="remarks" id="remarks" placeholder="Remarks" rows="1" class="form-control" readonly="true">{if $PickListdetails.0.remarks neq ''}{$PickListdetails.0.remarks}{/if}</textarea>
+											</div>
+										</div>
+												
+									
+											<div class="col-sm-2">
+											<div class="form-group">
+												<label for="textfield" class="control-label">Record Status:</label>
+												<input type="text" name="record_status" id="record_status" value="{if $PickListdetails.0.record_status neq ''}{$PickListdetails.0.record_status}{/if}" placeholder="Record Status" class="form-control" readonly="">
+											</div>
+										</div>
+
+									</div>
+	
+								
+									
+																		<br/>
+									<div id="addmaterial">	
+										<!--<div class="row">
+										<table class="table  table-bordered ">
+										<thead>
+										<tr>
+											<th><p align="center"><h5 align="center"><b>Material Details</b></h5></p></th>
+										</tr>
+										</thead>
+										</table>
+										</div>
+									<div class="row"><br /></div>-->
+							
+									<div class="row">
+
+<table class="table table-hover table-nomargin table-bordered dataTable dataTable-scroll-x" data-nosort="0" data-checkall="all">
+<thead>
+<tr>
+	<th>#</th>
+	<th>Part No</th>
+	<th>Part Name</th>
+	<th>Quantity </th>
+	<th>Rate</th>
+	<th>Stock Qty</th>
+	<th>Rack No</th>
+	<th>Pick List Time</th>
+	<th>Picker Emp Code</th>
+	<th>Pick Date</th>
+	<th>Pick Time</th>
+	<th>Status</th>
+	<th class='hidden-680' width="150px" align="center">Action</th>
+</tr>
+</thead>
+<tbody>
+{foreach from=$PickListdetails item=listDet}
+<tr id="{$i++}">
+	<td>{$i}</td>
+	<td>{$listDet.partno}</td>
+	<td >{$listDet.partname}</td>
+	<td>{$listDet.quantity}</td>
+	<td>{$listDet.rate}</td>
+	<td>{$listDet.stockqty}</td>
+	<td>{$listDet.rackno}</td>
+	<td>{$listDet.picklisttime}</td>
+	<td>{$listDet.picker_emp_code}</td>
+	<td>{$listDet.pick_date}</td>
+	<td>{$listDet.pick_time}</td>
+	<td>{if $Lists.record_status eq '1'}<span style="color:#009900">Active</span>{else}<span style="color:#FF0000;">InActive</span>{/if} </td>
+	<td class='hidden-480'>
+    	
+		{if $smarty.session.USER_GROUP eq "Super Admin"}
+		<a href="pickDetails.php?PickID={$Lists.Slno}" class="btn" rel="tooltip" title="Search">
+			<i class="fa fa-search"></i>
+		</a>
+		{/if}
+		
+	</td>
+</tr>
+{foreachelse}
+	<tr>
+	<td colspan="9" align="center"><img src="img/warning.gif" border="0">&nbsp;No Records Found</td>
+	</tr> 
+{/foreach}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

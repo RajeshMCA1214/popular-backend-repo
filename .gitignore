@@ -1,0 +1,24 @@
+# Flutter / Android build
+/build/
+.android/
+.gradle/
+
+# APK / App builds
+*.apk
+*.aab
+
+# Archives (IMPORTANT for your error)
+*.zip
+*.rar
+*.7z
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/

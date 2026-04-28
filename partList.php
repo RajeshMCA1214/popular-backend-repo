@@ -1,0 +1,42 @@
+<?php
+  require('includes/common.php');
+	
+ 	include_once $config['SiteClassPath']."class.Staff.php";
+	include_once $config['SiteClassPath']."class.PartMaster.php";
+	include_once $config['SiteClassPath']."class.split_page_results.php";
+	
+   $objStaff		= new Staff();
+   $objStaff->chkSLogin($objArray);
+   $objStaff->RolesLists($objArray);
+   $objPartMaster	= new PartMaster();
+   $objPartMaster->GetpartList();
+   if(isset($_GET['message']) && $_GET['q_mode']=='insert')
+   	{
+	$objSmarty->assign('SuccessMessage', 'Part Inserted Successfully');
+	}
+    if(isset($_GET['message']) && $_GET['q_mode']=='update')
+   	{
+	$objSmarty->assign('SuccessMessage', 'Part Updated Successfully');
+	}
+	 if(isset($_GET['error']))
+   	{
+	$objSmarty->assign('ErrorMessage', $_GET['error']);
+	}
+  
+  $objSmarty->assign('IncludeTpl', 'partList.tpl');
+  $objSmarty->assign('OverallSiteTitle', $config['SiteTitle'].'- User Role List');
+  $objSmarty->assign('robots','index,follow');
+  $objSmarty->assign('key_word','');
+  $objSmarty->assign('generator','');
+  $objSmarty->assign('author','rsureshit@hotmail.com');
+  $objSmarty->assign('document-state','dynamic');
+  $objSmarty->assign('address',$config['SiteGlobalPath']);
+
+  
+  /*Display page*/
+  $objSmarty->assign('HeaderTpl', 'header.tpl');
+  $objSmarty->assign('FooterTpl', 'footer.tpl');  
+  //$objSmarty->assign('LeftTpl', 'left.tpl'); 
+ 
+  $objSmarty->display('pagetemplate.tpl');
+?>

@@ -1,0 +1,1 @@
+UPDATE pick_list_details SET `pick_category`="Local", `pick_status`="Active" WHERE `pick_id`="4614"

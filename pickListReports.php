@@ -1,0 +1,35 @@
+<?php
+  require('includes/common.php');
+	
+ 	include_once $config['SiteClassPath']."class.Staff.php";
+	include_once $config['SiteClassPath']."class.ReportMaster.php";
+	include_once $config['SiteClassPath']."class.split_page_results.php";
+	
+   $objStaff		= new Staff();
+   $objStaff->chkSLogin($objArray);
+   $objStaff->RolesLists($objArray);
+   $objReportMaster	= new ReportMaster();
+   $objReportMaster->ReportsLeft();
+    $objReportMaster->ReportsLeft2324();
+   $objReportMaster->PickList();
+   //echo"hi"; exit;
+   if(isset($_POST['pick_status'])){
+		//echo"hi"; exit;
+	 $objReportMaster->PickReports($_POST);
+	}
+	
+  
+  $objSmarty->assign('IncludeTpl', 'pickListReports.tpl');
+  $objSmarty->assign('OverallSiteTitle', $config['SiteTitle'].'- Report List');
+  $objSmarty->assign('author','rsureshit@hotmail.com');
+  $objSmarty->assign('document-state','dynamic');
+  $objSmarty->assign('address',$config['SiteGlobalPath']);
+
+  
+  /*Display page*/
+  $objSmarty->assign('HeaderTpl', 'header.tpl');
+  $objSmarty->assign('FooterTpl', 'footer.tpl');  
+ // $objSmarty->assign('LeftTpl', 'reportsMasterLeft.tpl'); 
+ 
+  $objSmarty->display('pagetemplate.tpl');
+?>

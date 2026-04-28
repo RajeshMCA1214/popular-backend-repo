@@ -1,0 +1,31 @@
+.main-header .logonew .logo-lg-new{display:block}
+.main-header .logonew{-webkit-transition:width .3s ease-in-out;-o-transition:width .3s ease-in-out;transition:width .3s ease-in-out;display:block;float:left;height:50px;font-size:20px;line-height:50px;text-align:left;width:230px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;padding:0 15px;font-weight:300;color:#FFFFFF}
+.sidebar-mini.sidebar-collapse .main-header .logonew{width:50px}
+
+.hold-transition .main-header .logonew{-webkit-transition:none;-o-transition:none;transition:none}
+
+
+/*:not(.layout-fixed) .main-sidebar
+{
+height:inherit;
+min-height:100%;
+position:absolute;
+top:0
+}
+
+.layout-fixed .main-sidebar
+{
+bottom:0;
+float:none;
+height:100vh;
+left:0;
+position:fixed;
+top:0
+}
+
+.sidebar-mini.sidebar-collapse.layout-fixed .main-sidebar:hover .brand-link{width:250px}.sidebar-mini.sidebar-collapse.layout-fixed .brand-link{width:4.6rem}}@media (min-width:768px){.sidebar-mini-md .nav-sidebar,.sidebar-mini-md .nav-sidebar .nav-link,.sidebar-mini-md .nav-sidebar>.nav-header{white-space:nowrap;overflow:hidden}
+
+
+@media (min-width:768px){.sidebar-mini-md.sidebar-collapse.layout-fixed .main-sidebar:hover .brand-link{width:250px}.sidebar-mini-md.sidebar-collapse.layout-fixed .brand-link{width:4.6rem}}
+
+.layout-fixed .content-wrapper{padding-top:0!important}*/
